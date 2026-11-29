@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { CheckCircle2, ShieldCheck, X } from 'lucide-react';
-import { api } from '../../services/api'; // 👈 Importamos nuestro servicio
+import { api } from '../../services/api';
 
 export const Reservas = ({ modalAbierto, setModalAbierto, sucursalPrevia, servicioPrevio }) => {
   // Estados para los datos
@@ -44,7 +44,6 @@ export const Reservas = ({ modalAbierto, setModalAbierto, sucursalPrevia, servic
     }
     const cargarApi = async () => {
       try {
-        // 🚀 Llamadas a través de nuestro archivo api.js
         const [sucursales, especialistas, servicios] = await Promise.all([
           api.getSucursales(),
           api.getEspecialistas(),
@@ -58,7 +57,6 @@ export const Reservas = ({ modalAbierto, setModalAbierto, sucursalPrevia, servic
       } catch (e) {
         console.warn('Backend desconectado. Usando datos de prueba (Mock).', e.message);
         
-        // Si el backend falla, usamos los datos de prueba
         setSucursalesApi([
           { id: 1, comuna: 'Providencia', nombre: 'Pedro de Valdivia' },
           { id: 2, comuna: 'Las Condes', nombre: 'El Golf' },
@@ -110,12 +108,10 @@ export const Reservas = ({ modalAbierto, setModalAbierto, sucursalPrevia, servic
         version_politica: 'v1.0-2026',
       };
       
-      // 🚀 Llamada a través de nuestro servicio
       const res = await api.crearCita(payload);
       
       setMensajeOk(`¡Cita #${res.id} agendada con ${res.especialista_nombre} en ${res.sucursal_nombre}!`);
     } catch (err) {
-      // Plan B si el backend falla
       console.warn('No hay backend, simulando respuesta exitosa.', err.message);
       setMensajeOk(`¡Cita de prueba agendada con éxito!`);
     } finally {
@@ -171,8 +167,34 @@ export const Reservas = ({ modalAbierto, setModalAbierto, sucursalPrevia, servic
 
           <div style={styles.inputGroup}><label style={styles.label}>Fecha y Hora</label><input style={styles.input} type="datetime-local" value={fechaHora} onChange={(e) => setFechaHora(e.target.value)} required /></div>
           <div style={styles.inputGroup}><label style={styles.label}>Nombre Completo</label><input style={styles.input} type="text" placeholder="Ej: Juan Pérez" value={nombre} onChange={(e) => setNombre(e.target.value)} required /></div>
-          <div style={styles.inputGroup}><label style={styles.label}>Teléfono Móvil</label><input style={styles.input} type="tel" placeholder="+56 9 8765 4321" value={telefono} onChange={(e) => setTelefono(e.target.value)} required /></div>
-          <div style={styles.inputGroup}><label style={styles.label}>Correo Electrónico</label><input style={styles.input} type="email" placeholder="cliente@correo.cl" value={correo} onChange={(e) => setCorreo(e.target.value)} required /></div>
+          
+          {/* 👇 TELÉFONO: Solo permite números y el signo + 👇 */}
+          <div style={styles.inputGroup}>
+            <label style={styles.label}>Teléfono Móvil</label>
+            <input 
+              style={styles.input} 
+              type="tel" 
+              placeholder="+56 9 8765 4321" 
+              value={telefono} 
+              onChange={(e) => setTelefono(e.target.value.replace(/[^0-9+]/g, ''))} 
+              required 
+            />
+          </div>
+
+          {/* 👇 CORREO: Solo permite @gmail.com 👇 */}
+          <div style={styles.inputGroup}>
+            <label style={styles.label}>Correo Electrónico (Gmail)</label>
+            <input 
+              style={styles.input} 
+              type="email" 
+              placeholder="cliente@gmail.com" 
+              value={correo} 
+              onChange={(e) => setCorreo(e.target.value)} 
+              pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"
+              title="El correo debe ser una dirección @gmail.com"
+              required 
+            />
+          </div>
 
           <div style={styles.consent}>
             <input type="checkbox" id="consent-ley" checked={consentimiento} onChange={(e) => setConsentimiento(e.target.checked)} style={{ marginTop: '3px', cursor: 'pointer' }} />
