@@ -4,6 +4,7 @@ import "../style/Servicios.css"
 import ServiceCard from "../components/cards/ServiciosCards";
 import { Clock, Scissors, Coffee, Car, Brain, ShieldCheck, MessageCircle, CheckCircle2, Palette } from 'lucide-react';
 
+
 export default function Servicios({ onBookingClick }) {
   const [services, setServices] = useState([]);
   const [filtro, setFiltro] = useState("TODOS");
@@ -76,6 +77,14 @@ const filtrados =
               background: filtro === f ? '#c9a227' : '#181a1f',
               color: filtro === f ? '#000' : '#b8c3cc',
               border: filtro === f ? '1px solid #c9a227' : '1px solid #22252b',
+        {['TODOS', 'MASCULINO', 'FEMENINO', 'UNISEX', 'EXPERIENCIAS'].map(f => (
+          <button 
+            key={f} 
+            onClick={() => setFiltro(f)} 
+            style={{ 
+              background: filtro === f ? '#c9a227' : '#181a1f', 
+              color: filtro === f ? '#000' : '#b8c3cc', 
+              border: filtro === f ? '1px solid #c9a227' : '1px solid #22252b', 
               padding: '12px 24px', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.85rem', transition: 'all 0.2s'
             }}
           >
