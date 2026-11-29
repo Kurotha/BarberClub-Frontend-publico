@@ -27,10 +27,11 @@ export const Login = ({ modalAbierto, setModalAbierto }) => {
         
         if (data.access) {
           localStorage.setItem('token', data.access);
-          setMensaje('¡Bienvenido de vuelta! Redirigiendo...');
-        } else {
-          setMensaje('¡Bienvenido de vuelta!');
         }
+        if (data.username) {
+          localStorage.setItem('user', JSON.stringify(data));
+        }
+        setMensaje(`¡Bienvenido de vuelta, ${data.first_name || data.username || ''}!`);
 
         setTimeout(() => {
           setMensaje(null);
@@ -38,16 +39,20 @@ export const Login = ({ modalAbierto, setModalAbierto }) => {
         }, 1500);
       }
     } catch (err) {
-      console.warn('Backend desconectado. Usando modo de prueba.', err.message);
-      if (esRegistro) {
-        setMensaje('¡Cuenta creada con éxito! (Modo de prueba)');
-        setEsRegistro(false);
+      if (err.message && err.message !== 'Failed to fetch' && !err.message.includes('NetworkError')) {
+        setError(err.message);
       } else {
-        setMensaje('¡Bienvenido de vuelta! (Modo de prueba)');
-        setTimeout(() => {
-          setMensaje(null);
-          setModalAbierto(false);
-        }, 1500);
+        console.warn('Backend desconectado. Usando modo de prueba.', err.message);
+        if (esRegistro) {
+          setMensaje('¡Cuenta creada con éxito! (Modo de prueba)');
+          setEsRegistro(false);
+        } else {
+          setMensaje('¡Bienvenido de vuelta! (Modo de prueba)');
+          setTimeout(() => {
+            setMensaje(null);
+            setModalAbierto(false);
+          }, 1500);
+        }
       }
     } finally {
       setCargando(false);
@@ -99,8 +104,14 @@ export const Login = ({ modalAbierto, setModalAbierto }) => {
         <h2 style={{ fontFamily: 'Georgia, serif', fontSize: '2rem', color: '#f5f1e8', margin: '0 0 10px 0', textAlign: 'center' }}>
           {esRegistro ? 'Crear Cuenta' : 'Iniciar Sesión'}
         </h2>
+
+        {/* 👇 LEYENDA PERSUASIVA AGREGADA AQUÍ 👇 */}
+        <p style={{ textAlign: 'center', color: '#c9a227', fontSize: '1rem', fontWeight: 'bold', marginBottom: '20px', lineHeight: '1.4' }}>
+          Sé parte de esta gran familia. <br /> Crea tu cuenta y únete al Club VIP.
+        </p>
+
         <p style={{ textAlign: 'center', color: '#888', fontSize: '0.9rem', marginBottom: '30px' }}>
-          {esRegistro ? 'Únete al Club VIP de BarberClub' : 'Accede a tu cuenta para gestionar tus citas'}
+          {esRegistro ? 'Completa tus datos para registrarte' : 'Accede a tu cuenta para gestionar tus citas'}
         </p>
 
         <form onSubmit={handleSubmit}>

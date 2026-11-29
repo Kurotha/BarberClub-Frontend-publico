@@ -16,6 +16,7 @@ const request = async (endpoint, options = {}) => {
   const config = {
     ...options,
     headers,
+    credentials: 'include',
   };
 
   try {
@@ -37,9 +38,9 @@ const request = async (endpoint, options = {}) => {
 
 // Exportamos métodos específicos para cada cosa
 export const api = {
-  // Autenticación
-  login: (credentials) => request('/login/', { method: 'POST', body: JSON.stringify(credentials) }),
-  registro: (userData) => request('/registro/', { method: 'POST', body: JSON.stringify(userData) }),
+  // Autenticación (Rutas oficiales del backend Django)
+  login: (credentials) => request('/auth/login/', { method: 'POST', body: JSON.stringify(credentials) }),
+  registro: (userData) => request('/auth/register/', { method: 'POST', body: JSON.stringify(userData) }),
   
   // Reservas y Datos
   getSucursales: () => request('/sucursales/'),
