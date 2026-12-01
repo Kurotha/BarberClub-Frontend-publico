@@ -12,7 +12,6 @@ import Login from './components/login/Login';
 function AppLayout() {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [sucursalPrevia, setSucursalPrevia] = useState('');
-  const [loginAbierto, setLoginAbierto] = useState(false);
   const [servicioPrevio, setServicioPrevio] = useState('');
   const [especialistaPrevio, setEspecialistaPrevio] = useState('');
   const [loginAbierto, setLoginAbierto] = useState(false); // 👈 NUEVO ESTADO PARA LOGIN
